@@ -1,0 +1,1 @@
+Top-down capture the flag with nine classes, bots on both teams and first to three captures.
