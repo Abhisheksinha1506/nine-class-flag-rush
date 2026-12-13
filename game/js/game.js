@@ -1,7 +1,13 @@
 (() => {
   const cv = document.getElementById('game');
-  cv.width = Math.min(1024, innerWidth - 16); cv.height = Math.min(640, innerHeight - 16);
   const ctx = cv.getContext('2d');
+  let DPR = 1;
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.floor(innerWidth * DPR); cv.height = Math.floor(innerHeight * DPR);
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+  }
+  resize(); addEventListener('resize', resize);
   let s = { scene: 'classselect', ents: [], projs: [], zones: [], parts: [], flags: { blue: { state: 'home', x: 0, y: 0 }, red: { state: 'home', x: 0, y: 0 } }, score: { blue: 0, red: 0 }, sentries: [], dispensers: [], msg: '', msgT: 0, showFlagsT: 0, time: 0, timeLimit: 300, capsToWin: 3 };
   const keys = {};
   const mouse = { x: 0, y: 0, down: false, rdown: false };
@@ -10,7 +16,7 @@
   function toWorld(mx, my) {
     // inverse of camera transform used in render
     const p = s.player;
-    const W = cv.width, H = cv.height, T = NCFR_DATA.TILE;
+    const W = cv.clientWidth || cv.width, H = cv.clientHeight || cv.height, T = NCFR_DATA.TILE;
     const worldW = NCFR_DATA.MAP[0].length * T, worldH = NCFR_DATA.MAP.length * T;
     let camX = 0, camY = 0;
     if (p && p.alive) { camX = Math.max(0, Math.min(worldW - W, p.x - W / 2)); camY = Math.max(0, Math.min(worldH - H, p.y - H / 2)); }
@@ -48,7 +54,7 @@
   cv.addEventListener('contextmenu', e => e.preventDefault());
 
   function pickClass(mx, my) {
-    const W = cv.width, H = cv.height;
+    const W = cv.clientWidth || cv.width, H = cv.clientHeight || cv.height;
     const cols = 3, cw = 220, ch = 110, gx = 20, gy = 30;
     const startX = (W - (cols * cw + (cols - 1) * gx)) / 2, startY = 120;
     const i = Math.floor((my - startY) / (ch + gy)) * cols + Math.floor((mx - startX) / (cw + gx));
@@ -90,6 +96,7 @@
       if (s.winner) s.scene = 'over';
     }
     prevFire = mouse.down; prevR = mouse.rdown;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     NCFR_RENDER.draw(s, cv, mouse);
     requestAnimationFrame(loop);
   }
