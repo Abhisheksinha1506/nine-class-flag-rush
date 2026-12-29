@@ -8,6 +8,9 @@ Top-down capture the flag with nine classes, bots on both teams and first to thr
 
 **Play it:** https://nine-class-flag-rush.vercel.app
 
+
+![nine-class-flag-rush Architecture](docs/architecture.svg)
+
 ## Features
 
 All nine classes from the official manual, each with distinct speed, armor, weapons, and signature abilities:
