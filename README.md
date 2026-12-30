@@ -8,29 +8,7 @@ Top-down capture the flag with nine classes, bots on both teams and first to thr
 
 **Play it:** https://nine-class-flag-rush.vercel.app
 
-![nine-class-flag-rush Architecture](docs/architecture.svg)
-
-<details>
-<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
-
-```mermaid
-flowchart TB
-    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
-        UI["sim.js, render.js"]
-    end
-    subgraph Core["2. Audited Code Modules"]
-        Logic["tileAt, losClear, moveEnt, makeEnt"]
-    end
-    subgraph Data["3. State, Assets & Integrations"]
-        Store["Stripe"]
-        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
-    end
-    UI -->|"Invokes / Events"| Logic
-    Logic -->|"Reads / Writes"| Store
-    Logic -.->|"Audit Finding"| Audit
-```
-
-</details>
+![Screenshot of Nine Class Flag Rush](docs/screenshot.jpg)
 
 ## Features
 
